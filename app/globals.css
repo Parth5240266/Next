@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
+/* ─── Design Tokens ─── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Editorial (public) */
+  --editorial-bg: #faf8f5;
+  --editorial-surface: #ffffff;
+  --editorial-text: #1c1917;
+  --editorial-muted: #78716c;
+  --editorial-border: #e7e5e4;
+  --editorial-accent: #b45309;
+  --editorial-accent-hover: #92400e;
+
+  /* Dashboard (author/admin) */
+  --dash-bg: #fafafa;
+  --dash-surface: #ffffff;
+  --dash-border: #e4e4e7;
+  --dash-text: #18181b;
+  --dash-muted: #71717a;
+
+  /* Shared */
+  --background: var(--editorial-bg);
+  --foreground: var(--editorial-text);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --editorial-bg: #0c0a09;
+  --editorial-surface: #1c1917;
+  --editorial-text: #fafaf9;
+  --editorial-muted: #a8a29e;
+  --editorial-border: #292524;
+  --editorial-accent: #f59e0b;
+  --editorial-accent-hover: #fbbf24;
+
+  --dash-bg: #09090b;
+  --dash-surface: #18181b;
+  --dash-border: #27272a;
+  --dash-text: #fafafa;
+  --dash-muted: #a1a1aa;
+
+  --background: var(--editorial-bg);
+  --foreground: var(--editorial-text);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-editorial-bg: var(--editorial-bg);
+  --color-editorial-surface: var(--editorial-surface);
+  --color-editorial-text: var(--editorial-text);
+  --color-editorial-muted: var(--editorial-muted);
+  --color-editorial-border: var(--editorial-border);
+  --color-editorial-accent: var(--editorial-accent);
+  --color-dash-bg: var(--dash-bg);
+  --color-dash-surface: var(--dash-surface);
+  --color-dash-border: var(--dash-border);
+  --color-dash-text: var(--dash-text);
+  --color-dash-muted: var(--dash-muted);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-literata);
   --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ─── Base ─── */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* ─── Article Typography ─── */
+.prose-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--editorial-text);
+}
+
+.prose-editorial h2 {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.prose-editorial h3 {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-editorial p {
+  margin-bottom: 1.5rem;
+}
+
+.prose-editorial blockquote {
+  border-left: 3px solid var(--editorial-accent);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  font-style: italic;
+  color: var(--editorial-muted);
+}
+
+.prose-editorial ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose-editorial li {
+  margin-bottom: 0.5rem;
+}
+
+/* ─── Skeleton Animation ─── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--editorial-border) 25%,
+    var(--editorial-surface) 50%,
+    var(--editorial-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--dash-border) 25%,
+    var(--dash-surface) 50%,
+    var(--dash-border) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--editorial-border);
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--dash-border);
+}
+
+/* ─── Focus ─── */
+*:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 2px;
 }
